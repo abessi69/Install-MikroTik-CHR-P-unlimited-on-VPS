@@ -7,9 +7,9 @@ echo "=== MikroTik CHR Installer ==="
 echo
 
 VERSION="${VERSION:-7.25.3}"
-BASE="https://github.com/elseif/MikroTikPatch/releases/download"
+BASE="https://github.com/abessi69/Install-MikroTik-CHR-P-unlimited-on-VPS/releases/download"
 
-# The x86 image is split into UEFI / Legacy-BIOS files, and arm64 uses its own release tag.
+# The x86 image is split into UEFI / Legacy-BIOS files.
 # Pick the file matching this machine before downloading anything.
 case "$(uname -m)" in
   x86_64|amd64)
@@ -19,11 +19,8 @@ case "$(uname -m)" in
       IMAGE_URL="${BASE}/${VERSION}/chr-${VERSION}-legacy-bios.img.zip" # Legacy BIOS
     fi
     ;;
-  aarch64|arm64)
-    IMAGE_URL="${BASE}/${VERSION}-arm64/chr-${VERSION}-arm64.img.zip"
-    ;;
   *)
-    echo "Unsupported architecture: $(uname -m)" >&2
+    echo "Unsupported architecture: $(uname -m) (this release only includes x86_64 images)" >&2
     exit 1
     ;;
 esac
