@@ -19,7 +19,7 @@ Convert a running Ubuntu VPS into MikroTik CHR 7.25.3 by overwriting the system 
 - x86_64 VPS running Ubuntu/Debian (ARM64 images are not included in this release)
 - Root access (`sudo`)
 - Internet access (the script downloads the CHR image from this repository's Releases)
-- `wget` or `curl`, plus `unzip` or `python3` to extract the image
+- `wget` or `curl`, plus `unzip` or `python3` to extract the image (anything missing is installed automatically)
 - VNC/console access to the VPS is strongly recommended
 - Your IP address, netmask and default gateway written down before you start
 
@@ -37,11 +37,7 @@ curl -sL -o mikrotik-chr-installer.sh https://raw.githubusercontent.com/abessi69
 less mikrotik-chr-installer.sh
 ```
 
-If `unzip` is not installed, install it first:
-
-```bash
-sudo apt-get update && sudo apt-get install -y unzip
-```
+No manual preparation is needed: the script checks for `wget`/`curl`, `unzip`/`python3`, `ip`, `lsblk` and `findmnt`, and automatically installs anything missing with `apt-get` (Ubuntu/Debian) before downloading the image.
 
 Run the installer as root:
 
@@ -89,7 +85,7 @@ Also set a strong admin password and review the enabled services (WinBox, SSH, T
 - VPS از نوع x86_64 با سیستم‌عامل Ubuntu/Debian (ایمیج ARM64 در این ریلیز وجود ندارد)
 - دسترسی root (با `sudo`)
 - دسترسی به اینترنت (اسکریپت ایمیج CHR را از قسمت Releases همین ریپو دانلود می‌کند)
-- ابزار `wget` یا `curl` و همچنین `unzip` یا `python3` برای استخراج ایمیج
+- ابزار `wget` یا `curl` و همچنین `unzip` یا `python3` برای استخراج ایمیج (اگر نباشند، به‌صورت خودکار نصب می‌شوند)
 - دسترسی VNC/کنسول به VPS اکیداً توصیه می‌شود
 - آدرس IP، نت‌ماسک و Gateway پیش‌فرض خود را قبل از شروع یادداشت کنید
 
@@ -107,11 +103,7 @@ curl -sL -o mikrotik-chr-installer.sh https://raw.githubusercontent.com/abessi69
 less mikrotik-chr-installer.sh
 ```
 
-اگر `unzip` نصب نیست، ابتدا آن را نصب کنید:
-
-```bash
-sudo apt-get update && sudo apt-get install -y unzip
-```
+نیازی به آماده‌سازی دستی نیست: اسکریپت وجود ابزارهای `wget`/`curl`، ‏`unzip`/`python3`، ‏`ip`، ‏`lsblk` و `findmnt` را بررسی می‌کند و هر چیزی را که کم باشد، قبل از دانلود ایمیج، به‌صورت خودکار با `apt-get` (اوبونتو/دبیان) نصب می‌کند.
 
 نصب‌کننده را با دسترسی root اجرا کنید:
 

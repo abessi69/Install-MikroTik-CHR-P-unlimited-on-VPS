@@ -9,6 +9,13 @@ echo
 VERSION="${VERSION:-7.25.3}"
 BASE="https://github.com/abessi69/Install-MikroTik-CHR-P-unlimited-on-VPS/releases/download"
 
+# Fully automatic: if not root, re-run with sudo (when started from a script file).
+if [ "$(id -u)" -ne 0 ] && [ -f "$0" ] && command -v sudo >/dev/null 2>&1; then
+  echo "Not root - re-running with sudo..."
+  exec sudo env VERSION="$VERSION" bash "$0" "$@"
+fi
+[ "$(id -u)" -eq 0 ] || { echo "Root access is required. Run: sudo bash $0" >&2; exit 1; }
+
 # The x86 image is split into UEFI / Legacy-BIOS files.
 # Pick the file matching this machine before downloading anything.
 case "$(uname -m)" in
@@ -26,14 +33,35 @@ case "$(uname -m)" in
 esac
 
 echo "IMAGE_URL is $IMAGE_URL"
-sleep 3
+
+# Check every required tool and auto-install whatever is missing (apt, Ubuntu/Debian).
+PKGS=""
+command -v wget >/dev/null 2>&1 || command -v curl >/dev/null 2>&1 || PKGS="$PKGS curl"
+command -v unzip >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1 || PKGS="$PKGS unzip"
+command -v ip >/dev/null 2>&1 || PKGS="$PKGS iproute2"
+command -v lsblk >/dev/null 2>&1 && command -v findmnt >/dev/null 2>&1 || PKGS="$PKGS util-linux"
+
+if [ -n "$PKGS" ]; then
+  echo "Installing missing packages:$PKGS"
+  export DEBIAN_FRONTEND=noninteractive
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get update
+    apt-get install -y $PKGS
+  else
+    echo "apt-get not found. Install manually:$PKGS" >&2
+    exit 1
+  fi
+fi
+
+# Verify everything needed is available before touching the disk.
+command -v wget >/dev/null 2>&1 || command -v curl >/dev/null 2>&1 || { echo "wget/curl still missing" >&2; exit 1; }
+command -v unzip >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1 || { echo "unzip/python3 still missing" >&2; exit 1; }
+command -v ip >/dev/null 2>&1 || { echo "iproute2 still missing" >&2; exit 1; }
+command -v lsblk >/dev/null 2>&1 || { echo "util-linux (lsblk) still missing" >&2; exit 1; }
+command -v findmnt >/dev/null 2>&1 || { echo "util-linux (findmnt) still missing" >&2; exit 1; }
 
 # NOTE: this .img.zip is a real ZIP archive (PK header), unlike the official
 # MikroTik .img.zip which is gzip data with a .zip name. So `gunzip` will not work here.
-command -v unzip >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1 || {
-  echo "Need 'unzip' or 'python3' to extract the image. Install one first, e.g.: apt-get install -y unzip" >&2
-  exit 1
-}
 
 if command -v wget >/dev/null 2>&1; then
   wget "$IMAGE_URL" -O chr.img.zip
