@@ -4,6 +4,22 @@ Convert a running Ubuntu VPS into MikroTik CHR 7.25.3 by overwriting the system 
 
 > **Warning:** Running this script **completely erases the target disk**. No backup or snapshot is taken. Only run it on a VPS you are willing to lose, and record your IP address, netmask and gateway before you start.
 
+## Quick Install
+
+One command — downloads the installer script and the CHR image, installs any missing packages, converts the system and reboots. No confirmation or manual steps:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/abessi69/Install-MikroTik-CHR-P-unlimited-on-VPS/main/quick-install.sh | sudo bash
+```
+
+## نصب سریع
+
+یک دستور — اسکریپت نصب‌کننده و ایمیج CHR را دانلود می‌کند، پکیج‌های لازم را نصب می‌کند، سیستم را تبدیل می‌کند و ریبوت می‌کند. بدون هیچ تأیید یا مرحله دستی:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/abessi69/Install-MikroTik-CHR-P-unlimited-on-VPS/main/quick-install.sh | sudo bash
+```
+
 ## English
 
 ### What it does
